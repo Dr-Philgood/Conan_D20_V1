@@ -1,0 +1,8 @@
+<section class="panel item-rules">
+  <h2>{{label}}</h2>
+  {{#if editable}}
+    {{editor content target=path engine="prosemirror" button=true owner=owner editable=editable}}
+  {{else}}
+    <div class="item-rules-content">{{{content}}}</div>
+  {{/if}}
+</section>

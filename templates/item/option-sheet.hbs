@@ -1,0 +1,15 @@
+{{!-- Character option reference sheet generated from the master workbook. --}}
+<form class="conan-item-sheet {{cssClass}}" autocomplete="off">
+  {{> "systems/conan/templates/item/partials/header.hbs"}}
+  {{> "systems/conan/templates/item/partials/rules-field.hbs" label="Rules" content=description path="system.description"}}
+
+  <section class="sheet-body">
+    <div class="panel grid two">
+      <label>Category<input type="text" name="system.category" value="{{system.category}}"></label>
+      <label>Type<input type="text" name="system.subtype" value="{{system.subtype}}"></label>
+      <label>Source<input type="text" name="system.source" value="{{system.source}}"></label>
+      <label>Prerequisites<input type="text" name="system.prerequisites" value="{{system.prerequisites}}"></label>
+    </div>
+
+  </section>
+</form>

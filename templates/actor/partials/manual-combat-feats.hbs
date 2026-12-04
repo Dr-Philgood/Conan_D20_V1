@@ -1,0 +1,24 @@
+{{#if hasManualCombatFeats}}
+  <section class="panel">
+    <h2>Manual Combat Feats</h2>
+    <div class="grid four feat-toggle-grid">
+      {{#if manualCombatFeats.powerAttack}}
+        <label><input type="checkbox" name="system.combat.featToggles.powerAttack.active" {{checked system.combat.featToggles.powerAttack.active}}> Power Attack</label>
+        <label>Attack Penalty / Damage Bonus
+          <input type="number" name="system.combat.featToggles.powerAttack.value" value="{{system.combat.featToggles.powerAttack.value}}" min="0">
+        </label>
+      {{/if}}
+      {{#if manualCombatFeats.pointBlankShot}}
+        <label><input type="checkbox" name="system.combat.featToggles.pointBlankShot.active" {{checked system.combat.featToggles.pointBlankShot.active}}> Point Blank Shot</label>
+      {{/if}}
+      {{#if manualCombatFeats.rapidShot}}
+        <label><input type="checkbox" name="system.combat.featToggles.rapidShot.active" {{checked system.combat.featToggles.rapidShot.active}}> Rapid Shot</label>
+      {{/if}}
+      {{#if manualCombatFeats.toughness}}
+        <label>Toughness Ranks
+          <input type="number" name="system.combat.featToggles.toughness.ranks" value="{{system.combat.featToggles.toughness.ranks}}" min="0" max="10">
+        </label>
+      {{/if}}
+    </div>
+  </section>
+{{/if}}

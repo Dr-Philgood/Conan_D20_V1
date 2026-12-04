@@ -1,0 +1,40 @@
+{{!-- Gear item sheet. Generic equipment tracks quantity, carried state, weight, and cost. --}}
+<form class="conan-item-sheet {{cssClass}}" autocomplete="off">
+  {{> "systems/conan/templates/item/partials/header.hbs"}}
+  {{> "systems/conan/templates/item/partials/rules-field.hbs" label="Description" content=description path="system.description"}}
+
+  {{!-- Main gear fields used for inventory bookkeeping. --}}
+  <section class="panel">
+    <div class="grid two">
+      <label>
+        Category
+        <input type="text" name="system.category" value="{{system.category}}">
+      </label>
+
+      <label>
+        Source
+        <input type="text" name="system.source" value="{{system.source}}">
+      </label>
+
+      <label>
+        Quantity
+        <input type="number" name="system.quantity" value="{{system.quantity}}">
+      </label>
+
+      <label>
+        Equipped
+        <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}>
+      </label>
+
+      <label>
+        Weight
+        <input type="number" step="any" name="system.weight" value="{{system.weight}}">
+      </label>
+
+      <label>
+        Cost
+        <input type="text" name="system.cost" value="{{system.cost}}">
+      </label>
+    </div>
+  </section>
+</form>

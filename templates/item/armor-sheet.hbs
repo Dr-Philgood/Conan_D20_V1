@@ -1,0 +1,100 @@
+{{!-- Armor item sheet. Equipped armor feeds actor damage reduction and armor check penalty. --}}
+<form class="conan-item-sheet {{cssClass}}" autocomplete="off">
+  {{> "systems/conan/templates/item/partials/header.hbs"}}
+  {{> "systems/conan/templates/item/partials/rules-field.hbs" label="Description" content=description path="system.description"}}
+
+  {{!-- Main armor fields: protection, penalty, equipped state, weight, and cost. --}}
+  <section class="panel">
+    <div class="grid two">
+      <label>
+        Category
+        <input type="text" name="system.category" value="{{system.category}}">
+      </label>
+
+      <label>
+        Source
+        <input type="text" name="system.source" value="{{system.source}}">
+      </label>
+
+      <label>
+        Common Regions
+        <input type="text" name="system.commonRegions" value="{{system.commonRegions}}">
+      </label>
+
+      <label>
+        Damage Reduction
+        <input type="number" name="system.damageReduction" value="{{system.damageReduction}}">
+      </label>
+
+      <label>
+        Max Dex Bonus
+        <input type="text" name="system.maxDexBonus" value="{{system.maxDexBonus}}">
+      </label>
+
+      <label>
+        Armor Check Penalty
+        <input type="number" name="system.armorPenalty" value="{{system.armorPenalty}}">
+      </label>
+
+      <label>
+        Sorcery Failure
+        <input type="number" name="system.sorceryFailure" value="{{system.sorceryFailure}}">
+      </label>
+
+      <label>
+        Speed
+        <input type="text" name="system.speed" value="{{system.speed}}">
+      </label>
+
+      <label>
+        Shield Bonus
+        <input type="number" name="system.shieldBonus" value="{{system.shieldBonus}}">
+      </label>
+
+      <label>
+        Damage
+        <input type="text" name="system.damage" value="{{system.damage}}">
+      </label>
+
+      <label>
+        Critical
+        <input type="text" name="system.critical" value="{{system.critical}}">
+      </label>
+
+      <label>
+        Armour Piercing
+        <input type="number" name="system.armorPiercing" value="{{system.armorPiercing}}">
+      </label>
+
+      <label>
+        Hardness
+        <input type="number" name="system.hardness" value="{{system.hardness}}">
+      </label>
+
+      <label>
+        Hit Points
+        <input type="number" name="system.hitpoints" value="{{system.hitpoints}}">
+      </label>
+
+      <label>
+        Damage Type
+        <input type="text" name="system.damageType" value="{{system.damageType}}">
+      </label>
+
+      <label>
+        Equipped
+        <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}>
+      </label>
+
+      <label>
+        Weight
+        <input type="number" step="any" name="system.weight" value="{{system.weight}}">
+      </label>
+
+      <label>
+        Cost
+        <input type="text" name="system.cost" value="{{system.cost}}">
+      </label>
+    </div>
+  </section>
+</form>
