@@ -1,0 +1,85 @@
+{{!-- Feats tab: character feats, class features, and special abilities. --}}
+<section class="panel">
+  <div class="panel-header">
+    <h2>Class Features by Level</h2>
+    {{#if originTraitRows.length}}
+      <button type="button" class="sheet-link" data-sheet-tab="notes" data-expand="regional-traits-{{selectedOrigin.masterId}}">{{selectedOrigin.name}} origin traits</button>
+    {{/if}}
+  </div>
+  <div class="tracker-list">
+    {{#each classFeatureRows}}
+      {{> "systems/conan/templates/actor/partials/ability-row.hbs"}}
+    {{else}}
+      <div class="tracker-row compact-tracker-row class-feature-row">
+        <span>No class features yet.</span>
+      </div>
+    {{/each}}
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Feats and Special Abilities</h2>
+    <button type="button" class="add-tracker-entry" data-path="system.feats">Add Feat</button>
+  </div>
+  <div class="tracker-list">
+    {{#each feats as |feat featIndex|}}
+      <div class="tracker-row feat-row" data-tracker-id="{{this.id}}">
+        <input type="hidden" name="system.feats.{{@index}}.id" value="{{this.id}}">
+        <input type="hidden" name="system.feats.{{@index}}.ruleName" value="{{this.ruleName}}">
+        <details class="feat-details" data-sheet-details="feat-row-{{this.id}}" {{#unless this.name}}open{{/unless}}>
+          <summary><strong>{{#if this.name}}{{this.name}}{{else}}Unnamed feat{{/if}}</strong>{{#if this.selection}} ({{this.selection}}){{/if}}</summary>
+          <div class="feat-fields">
+            <div>
+              <label>Name<input type="text" name="system.feats.{{@index}}.name" value="{{this.name}}"></label>
+              {{#if this.repeatable}}
+                <input type="hidden" name="system.feats.{{@index}}.repeatable" data-dtype="Boolean" value="true">
+              {{/if}}
+              {{#if this.showSelection}}
+                <label>Selection{{#if this.repeatable}} (repeatable){{/if}}<input type="text" name="system.feats.{{@index}}.selection" value="{{this.selection}}"></label>
+              {{/if}}
+            </div>
+            <div>
+              <label>Type<input type="text" name="system.feats.{{@index}}.type" value="{{this.type}}" placeholder="General, bonus, class"></label>
+              {{#if this.soldierBonus}}
+                <input type="hidden" name="system.feats.{{@index}}.soldierBonus" data-dtype="Boolean" value="true">
+                <small>Soldier bonus feat</small>
+              {{/if}}
+            </div>
+            <label>Level<input type="number" name="system.feats.{{@index}}.level" value="{{this.level}}" min="0"></label>
+            <label>Source<input type="text" name="system.feats.{{@index}}.source" value="{{this.source}}"></label>
+            <label>Bonus / Prereq<input type="text" name="system.feats.{{@index}}.bonus" value="{{this.bonus}}"></label>
+            {{#if this.configurePowerAttack}}
+              <label>Power Attack penalty<input type="number" name="system.combat.featToggles.powerAttack.value" value="{{@root.system.combat.featToggles.powerAttack.value}}" min="0" step="1"></label>
+            {{/if}}
+            {{#if this.configureExpertise}}
+              <label>Combat Expertise penalty<input type="number" name="system.feats.{{@index}}.amount" value="{{this.amount}}" min="0" max="5" step="1"></label>
+            {{/if}}
+            {{#if this.configureReckless}}
+              <label>Defence traded for damage<input type="number" name="system.feats.{{@index}}.amount" value="{{this.amount}}" min="0" max="{{@root.system.combat.attack.melee.base}}" step="1"></label>
+            {{/if}}
+            <p class="feat-automation">{{this.automation}}</p>
+            <details class="feat-modifiers" data-sheet-details="feat-modifiers-{{this.id}}">
+              <summary>Roll and sheet modifiers{{#if this.adjustments.length}} ({{this.adjustments.length}}){{/if}}</summary>
+              <p>These additional modifiers apply while this feat is active.</p>
+              {{#each this.adjustments as |adjustment adjustmentIndex|}}
+                <div class="feat-modifier">
+                  <label>Applies to<select name="system.feats.{{featIndex}}.adjustments.{{adjustmentIndex}}.target">{{selectOptions @root.featAdjustmentTargets selected=adjustment.target}}</select></label>
+                  <label>Modifier<input name="system.feats.{{featIndex}}.adjustments.{{adjustmentIndex}}.value" type="number" step="1" value="{{adjustment.value}}"></label>
+                  <button type="button" data-feat-adjustment="remove" data-adjustment-index="{{adjustmentIndex}}">Remove</button>
+                </div>
+              {{/each}}
+              <button type="button" data-feat-adjustment="add">Add modifier</button>
+            </details>
+            <label class="tracker-notes">Notes<textarea name="system.feats.{{@index}}.notes">{{this.notes}}</textarea></label>
+            <button type="button" class="delete-tracker-entry" data-path="system.feats">Delete</button>
+          </div>
+        </details>
+        <div class="feat-quick-actions" role="group" aria-label="{{#if this.name}}{{this.name}}{{else}}Unnamed feat{{/if}}{{#if this.selection}} ({{this.selection}}){{/if}}">
+          <label class="inline-check"><input type="checkbox" name="system.feats.{{@index}}.active" {{#if this.active}}checked{{/if}}> Active</label>
+          <button type="button" class="use-feat" {{#if this.active}}title="Post feat rules to chat"{{else}}disabled title="Activate this feat to use it"{{/if}}>Use feat</button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>

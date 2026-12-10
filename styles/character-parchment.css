@@ -1,0 +1,181 @@
+/* The desktop face used by the Varinthia print sheet. */
+@font-face {
+  font-family: "Varinthia Mason";
+  src: local("MasonSerifAltBold"), local("Mason Serif Alternate Bold"), local("Mason Serif Alt Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Bound to the character form so shared partials can keep their other sheet themes. */
+.conan.sheet .window-content:has(.conan-character-sheet),
+.conan-sheet.conan-character-sheet {
+  --sheet-display-font: "Varinthia Mason", "Mason Serif Alternate Bold", Georgia, serif;
+  --sheet-body-font: Helvetica, Arial, sans-serif;
+  font-family: var(--sheet-body-font);
+  --paper: #f3e4c6;
+  --wash: rgb(255 249 231 / 55%);
+  --field: #fff9e9;
+  --button: #ecdbb6;
+  --button-hover: #e0c99d;
+  --ink: #000;
+  --rule: #ad9870;
+  --control-rule: #89754f;
+  --fine-rule: rgb(115 87 47 / 38%);
+  --focus: #61401c;
+  --sheet-accent: var(--ink);
+  --sheet-muted: #322e27;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper) url("../assets/parchment.jpg") repeat 0 0 / 630px 630px;
+}
+
+.conan.sheet .window-content:has(.conan-character-sheet) .conan-character-sheet {
+  background: transparent;
+}
+
+.conan-sheet.conan-character-sheet {
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--sheet-muted);
+  --color-text-emphatic: var(--ink);
+  --color-text-light-highlight: var(--ink);
+  --color-text-dark-primary: var(--ink);
+  --color-text-dark-secondary: var(--sheet-muted);
+  --color-text-hyperlink: var(--ink);
+  --color-text-selection: var(--ink);
+  --input-text-color: var(--ink);
+  --input-focus-outline-color: var(--focus);
+  --button-text-color: var(--ink);
+  --button-hover-text-color: var(--ink);
+  --checkbox-background-color: var(--field);
+  --checkbox-checked-color: var(--ink);
+  --checkbox-checkmark-color: var(--field);
+  scrollbar-color: #96805b transparent;
+
+  & :is(h1, h2, h3, h4, h5, h6, label, strong, summary, .label, .value,
+      .origin-option-grid span, .class-features-title, .skill-total, .weapon-name,
+      .attack-sequence-label, .condition-card > span:last-child,
+      .point-buy-status, .point-buy-grid span, .advancement-summary,
+      .class-features-empty, .overview-cell span, .feature-description, .editor-content,
+      .overview-section-title, .quick-action-empty, .weapon-quick-action small,
+      .sorcery-total-card span, .movement-total-card span, .ability-card .mod, .gear-details dt) {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  & :is(input, select, textarea, button, .editor-content, .resource-value, .favorite-toggle) {
+    font-family: var(--sheet-body-font);
+  }
+  & :is(input, select, option, textarea, .resource-value) {
+    font-weight: 400;
+  }
+  & :is(h1, h2, h3, h4, h5, h6, th, summary, label:not(.favorite-toggle), .label,
+      .character-title h1 input, .sheet-tabs .item, .skill-table-heading,
+      .class-features-title, .overview-band-title, .play-defense-grid span,
+      .ability-tile > span, .initiative-resource > span, .power-resource > span) {
+    font-family: var(--sheet-display-font);
+    font-weight: 700;
+  }
+  & :is(.play-heading h2, .panel > h2, .panel-header h2) { text-transform: uppercase; }
+  & .sheet-tabs .item { font-size: 14px; }
+  & :is(.play-defense-grid span, .character-resources label, .initiative-resource > span,
+      .power-resource > span) { font-size: 13px; }
+  & .character-header {
+    padding-bottom: 12px;
+    border-bottom: 3px double var(--rule);
+  }
+  & .profile-img {
+    border-color: var(--rule);
+    background: var(--wash);
+  }
+  & .character-title h1 input {
+    padding-inline: 4px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  & .character-title h1 input:is(:hover, :focus-visible) { border-color: var(--rule); }
+
+  & :is(.panel, .character-resources > *, .ability-tile, .weapon-row, .condition-card,
+      .sorcery-total-card, .movement-total-card, .combat-defense-card, .ability-card,
+      .save-card, .point-buy-grid label, .class-row-block, .class-derived-card,
+      .class-choice-panel, .class-features, .feature-description, .advancement-summary,
+      .editor-content, .overview-band, .quick-action) {
+    background: var(--wash);
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+  & .sheet-disclosure .panel { background: transparent; }
+  & :is(.feat-row, .tracker-row, .sorcery-row, .play-skill-row, .item-row,
+      .custom-skill-row, .injury-row, .class-row, .skill-row, .skill-table-heading,
+      .level-badge, .sheet-empty, .play-footnote, .play-weapon, .play-custom-skill,
+      .class-reference-details, .origin-option-details, .sheet-disclosure[open] > summary,
+      .panel h2, .sheet-tabs) { border-color: var(--fine-rule); }
+  & .condition-card.active {
+    border-color: var(--focus);
+    box-shadow: inset 3px 0 var(--focus);
+  }
+  & .point-buy-over :is(.point-buy-status strong, .point-buy-grid span strong) {
+    color: var(--ink);
+    text-decoration: underline double;
+  }
+  & :is(.class-feature-details, .class-reference-details, .sheet-disclosure) summary::marker {
+    color: var(--focus);
+  }
+
+  & :is(input:not([type="checkbox"], [type="radio"]), select, option, textarea) {
+    background-color: var(--field);
+    border-color: var(--control-rule);
+    color: var(--ink);
+  }
+  & :is(input, textarea)::placeholder { color: #61584b; opacity: 1; }
+  & :is(input, textarea):read-only { color: var(--ink); }
+  & :is(input, select, textarea):disabled { opacity: 1; color: #514b40; }
+  & input:is([type="checkbox"], [type="radio"]) { accent-color: var(--focus); }
+  & :is(button, .weapon-attack) {
+    color: var(--ink);
+    background: var(--button);
+    border-color: var(--control-rule);
+    text-shadow: none;
+  }
+  & :is(button, .weapon-attack):hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--button-hover);
+    border-color: var(--focus);
+  }
+  & button:disabled { opacity: 1; color: #585146; background: #ebdfc7; border-style: dashed; }
+  & :is(.sheet-link, .skill-name button) { background: transparent; color: var(--ink); }
+  & :is(.sheet-link, .skill-name button):hover:not(:disabled) {
+    background: transparent;
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  & .sheet-tabs .item { background: transparent; color: var(--ink); }
+  & .sheet-tabs .item.active {
+    background: var(--button-hover);
+    color: var(--ink);
+    border-bottom: 3px solid var(--focus);
+    font-weight: 700;
+  }
+  & :is(button, input, select, textarea, summary, a):focus-visible,
+  & .favorite-toggle input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  & .favorite-toggle span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--focus);
+  }
+  & .favorite-toggle input:checked + span { color: var(--ink); -webkit-text-stroke-color: var(--ink); }
+
+  & table { background: var(--wash); }
+  & :is(table, td, th) { color: var(--ink); border-color: var(--rule); }
+  & tbody tr:nth-child(odd) { background: transparent; }
+  & tbody tr:nth-child(even) { background: var(--wash); }
+  & :is(thead, th, .overview-band-title) {
+    color: var(--ink);
+    background: var(--button);
+    text-shadow: none;
+  }
+  & :is(.overview-cell, .overview-stat, .overview-ability) { background: var(--wash); }
+  & a { color: var(--ink); text-decoration: underline; }
+}

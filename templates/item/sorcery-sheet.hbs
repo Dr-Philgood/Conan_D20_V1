@@ -1,0 +1,69 @@
+{{!-- Sorcery item sheet. Used by compendium entries for styles, spells, rituals, components, and power sources. --}}
+<form class="conan-item-sheet {{cssClass}}" autocomplete="off">
+  {{> "systems/conan/templates/item/partials/header.hbs"}}
+  {{> "systems/conan/templates/item/partials/rules-field.hbs" label="Description" content=description path="system.description"}}
+
+  <section class="panel">
+    <div class="grid two">
+      <label>
+        Category
+        <select name="system.category">
+          {{#each config.sorceryItemTypes}}
+            <option value="{{@key}}" {{#if (eq @key ../system.category)}}selected{{/if}}>
+              {{this}}
+            </option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label>
+        Style
+        <input type="text" name="system.style" value="{{system.style}}">
+      </label>
+
+      <label>
+        Source
+        <input type="text" name="system.source" value="{{system.source}}">
+      </label>
+
+      <label>
+        PP Cost / Benefit
+        <input type="text" name="system.ppCost" value="{{system.ppCost}}">
+      </label>
+
+      <label>
+        Casting Time
+        <input type="text" name="system.castingTime" value="{{system.castingTime}}">
+      </label>
+
+      <label>
+        Range
+        <input type="text" name="system.range" value="{{system.range}}">
+      </label>
+
+      <label>
+        Duration
+        <input type="text" name="system.duration" value="{{system.duration}}">
+      </label>
+
+      <label>
+        Components
+        <input type="text" name="system.components" value="{{system.components}}">
+      </label>
+
+      <label>
+        Magic Attack / Skill Check
+        <input type="text" name="system.difficulty" value="{{system.difficulty}}">
+      </label>
+
+      <label>
+        Prepared / Available
+        <input type="checkbox" name="system.prepared" {{#if system.prepared}}checked{{/if}}>
+      </label>
+    </div>
+  </section>
+
+  {{#each additionalRules}}
+    {{> "systems/conan/templates/item/partials/rules-field.hbs" editable=@root.editable owner=@root.owner}}
+  {{/each}}
+</form>

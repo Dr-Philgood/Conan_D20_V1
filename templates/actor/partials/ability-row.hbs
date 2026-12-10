@@ -1,0 +1,28 @@
+<div class="tracker-row feat-row ability-row" data-ability-id="{{id}}">
+  <details class="feat-details" data-sheet-details="ability-{{id}}">
+    <summary>
+      <strong>{{name}}</strong>
+      {{#if classLabel}}<span class="ability-reference">{{classLabel}} · Level {{level}}</span>{{/if}}
+    </summary>
+    <div class="ability-rules">
+      {{#if description}}<div class="feature-description">{{{description}}}</div>{{/if}}
+      {{#if hasAllocation}}<label>Attack allocation <input type="number" min="0" step="1" data-ability-control="amount" value="{{amount}}" {{#unless @root.canEditAbilitySettings}}disabled{{/unless}}></label>{{/if}}
+      {{#if source}}<small>{{source}}</small>{{/if}}
+      {{#if automation}}<p class="feat-automation">{{automation}}</p>{{else}}<p class="feat-automation">Resolve this ability using its rules. Add a modifier below to apply a numerical bonus or penalty while active.</p>{{/if}}
+      <details class="feat-modifiers" data-sheet-details="ability-modifiers-{{id}}">
+        <summary>Roll and sheet modifiers{{#if adjustments.length}} ({{adjustments.length}}){{/if}}</summary>
+        {{#each adjustments}}
+          <div class="feat-modifier" data-adjustment-id="{{id}}" data-adjustment-index="{{@index}}">
+            <label>Applies to<select data-ability-control="target" {{#unless @root.canEditAbilitySettings}}disabled{{/unless}}>{{selectOptions @root.featAdjustmentTargets selected=target}}</select></label>
+            <label>Modifier<input data-ability-control="value" type="number" step="1" value="{{value}}" {{#unless @root.canEditAbilitySettings}}disabled{{/unless}}></label>
+            {{#if @root.canEditAbilitySettings}}<button type="button" data-ability-control="remove">Remove</button>{{/if}}
+          </div>
+        {{/each}}
+        {{#if @root.canEditAbilitySettings}}<button type="button" data-ability-control="add">Add modifier</button>{{/if}}
+      </details>
+    </div>
+  </details>
+  <div class="feat-quick-actions">
+    <label class="inline-check"><input type="checkbox" data-ability-control="active" aria-label="{{name}} active" {{#if active}}checked{{/if}} {{#unless @root.canEditAbilitySettings}}disabled{{/unless}}> Active</label>
+  </div>
+</div>

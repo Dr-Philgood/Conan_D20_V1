@@ -1,0 +1,7 @@
+<header class="sheet-header">
+  <img class="profile-img" src="{{item.img}}" data-edit="img" alt="{{item.name}}">
+  <div class="header-fields">
+    <h1><input name="name" type="text" value="{{item.name}}" aria-label="Item name"></h1>
+    {{#if editable}}<button type="submit">Save changes</button>{{/if}}
+  </div>
+</header>

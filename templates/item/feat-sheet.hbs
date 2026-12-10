@@ -1,0 +1,28 @@
+{{!-- Feat item sheet: rules text and metadata for compendium feats. --}}
+<form class="conan-item-sheet {{cssClass}}" autocomplete="off">
+  {{> "systems/conan/templates/item/partials/header.hbs"}}
+  {{#each additionalRules}}
+    {{> "systems/conan/templates/item/partials/rules-field.hbs" editable=@root.editable owner=@root.owner}}
+  {{/each}}
+  {{#if showDescription}}
+    {{> "systems/conan/templates/item/partials/rules-field.hbs" label="Description" content=description path="system.description"}}
+  {{/if}}
+
+  <section class="sheet-body">
+    <div class="panel grid two">
+      <label>Category
+        <input type="text" name="system.category" value="{{system.category}}" placeholder="General or Sorcery">
+      </label>
+      <label>Source
+        <input type="text" name="system.source" value="{{system.source}}">
+      </label>
+      <label class="wide">Prerequisites
+        <input type="text" name="system.prerequisites" value="{{system.prerequisites}}">
+      </label>
+      <label><input type="checkbox" name="system.soldierBonus" {{#if system.soldierBonus}}checked{{/if}}> Soldier Bonus Feat</label>
+      <label><input type="checkbox" name="system.repeatable" {{#if system.repeatable}}checked{{/if}}> Repeatable</label>
+      <label><input type="checkbox" name="system.active" {{#if system.active}}checked{{/if}}> Active</label>
+    </div>
+
+  </section>
+</form>
